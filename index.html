@@ -244,6 +244,36 @@ html.intro #stack{opacity:0!important}
 #nav,#ctl,.keys{transition:opacity .9s ease .2s}
 html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
 @media (prefers-reduced-motion:reduce){.cube{animation:none}.page.settled .rv{transition:none}}
+
+/* ================= SKILL SPHERE / DRAG / TRAIL / DIAGRAM ================= */
+.chip{transition:background .25s,border-color .25s,box-shadow .25s,transform .25s,color .25s}
+.chip.hl{background:rgba(var(--r),.4);border-color:var(--ac);box-shadow:0 0 18px rgba(var(--r),.7);transform:scale(1.07);color:#fff}
+html.dragging,html.dragging *{user-select:none!important;-webkit-user-select:none!important}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:98;pointer-events:none}
+html.intro #trail{display:none}
+.p2 .gl{opacity:.95}
+.sk-sphere{display:none}
+.dg svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+.dg .lk path{fill:none;stroke:rgba(var(--r),.55);stroke-width:2}
+.dg .lk .vpn{stroke-dasharray:6 6}
+.dg .nd{cursor:pointer;outline:none}
+.dg .nd rect{fill:rgba(var(--r),.1);stroke:rgba(var(--r),.5);stroke-width:1.5;transition:fill .25s,stroke .25s}
+.dg .nd.hub rect{fill:rgba(var(--r),.2);stroke-width:2}
+.dg .nd:hover rect,.dg .nd:focus-visible rect,.dg .nd.on rect{fill:rgba(var(--r),.34);stroke:var(--ac)}
+.dg .nd.bd rect{fill:rgba(8,12,30,.92)}
+.dg text{fill:#eef2ff;text-anchor:middle;pointer-events:none;font-family:inherit}
+.dg .t1{font-size:15px;font-weight:700}
+.dg .t2{font-size:12px;font-weight:600;fill:#c3cdea}
+.dg .pg{fill:rgba(var(--r),.3)}.dg .pc{fill:var(--ac)}
+.dg-cap{margin-top:10px;min-height:3.4em;font-size:.93rem;line-height:1.55;color:var(--mut)}
+.dg-cap b{color:#fff}
+.expg .dg{grid-column:2;grid-row:1/span 2}
+@media(min-width:901px){.g3.lft{max-width:735px}}
+@media (max-width:900px){
+  .sk-sphere{display:block;grid-column:1/-1;height:min(86vw,360px)}
+  .p2 .gl{opacity:.95!important}
+  .expg .dg{grid-column:auto;grid-row:auto}
+}
 </style>
 <script>(function(){var d=document.documentElement,m=null,seen=0,q=/[?&]intro=1/.test(location.search);try{m=localStorage.getItem("pk-fx");seen=sessionStorage.getItem("pk-seen");}catch(e){}if(m==="lite"||(m!=="full"&&(matchMedia("(pointer:coarse)").matches||(navigator.hardwareConcurrency||8)<=4)))d.classList.add("pk-lite");if((!seen||q)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro");setTimeout(function(){d.classList.remove("intro");},12000);}})();</script>
 </head>
@@ -327,6 +357,7 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
     <h2 class="pt rv" style="--i:1">Technical Skills</h2>
     <p class="tl rv" style="--i:2">Tools &amp; technologies I work with</p>
     <div class="grid g3 lft">
+      <div class="sk-sphere" aria-hidden="true"></div>
       <div class="card rv" style="--i:3"><div class="ic">☁️</div><h3>Cloud Platforms</h3><div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">AWS</span></div></div>
       <div class="card rv" style="--i:4"><div class="ic">⚙️</div><h3>DevOps</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span></div></div>
       <div class="card rv" style="--i:5"><div class="ic">🐍</div><h3>Scripting</h3><div class="chips"><span class="chip">Python</span><span class="chip">Shell</span></div></div>
@@ -353,9 +384,40 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
     </div>
     <div class="expg">
       <div class="card rv" style="--i:4"><div class="sh">Cloud Infrastructure and Security</div><ul class="li"><li>Build Azure hub-and-spoke infrastructure with virtual networks, subnets, route tables and virtual machines.</li><li>Manage identity and access using Microsoft Entra ID and role-based permissions.</li><li>Secure production workloads with least-privilege access, Network Security Groups and hardening.</li></ul></div>
-      <div class="card rv" style="--i:5"><div class="sh">Migration and Operations</div><ul class="li"><li>Support cloud migration, including dependency review and post-migration checks.</li><li>Monitor live government portals and troubleshoot infrastructure issues.</li></ul></div>
-      <div class="card rv" style="--i:6"><div class="sh">Solutions and Documentation</div><ul class="li"><li>Prepare technical and commercial RFP responses for government projects on AWS and Azure.</li><li>Create architecture diagrams and deployment documentation.</li></ul></div>
-      <div class="card rv" style="--i:7"><div class="sh">AWS and Domain Support (Private Customer)</div><ul class="li"><li>Provide AWS infrastructure support, including troubleshooting and maintenance.</li><li>Manage domains and DNS records, and resolve domain-related issues.</li></ul></div>
+      <div class="card dg notilt rv" style="--i:5"><div class="sh">Azure hub-and-spoke &middot; architecture I work with</div>
+        <svg id="dg-svg" viewBox="0 0 560 330" role="img" aria-label="Animated Azure hub-and-spoke network diagram: a hub VNet linked to four spoke VNets, the internet and on-premises, with NSGs on each spoke link">
+          <g class="lk"><path d="M280 36V118"/><path class="vpn" d="M280 294V202"/><path d="M205 138L130 84"/><path d="M355 138L430 84"/><path d="M205 182L130 236"/><path d="M355 182L430 236"/></g>
+          <g class="pk" aria-hidden="true">
+            <g><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.4s" path="M280 36V118"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.9s" path="M280 118V36"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="3s" repeatCount="indefinite" begin="-1s" path="M280 294V202"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="3.4s" repeatCount="indefinite" begin="-2.2s" path="M280 202V294"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.3s" path="M205 138L130 84"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.8s" repeatCount="indefinite" begin="-1.5s" path="M130 84L205 138"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.9s" path="M355 138L430 84"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="3s" repeatCount="indefinite" begin="-2s" path="M430 84L355 138"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.2s" path="M205 182L130 236"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="3.1s" repeatCount="indefinite" begin="-0.2s" path="M130 236L205 182"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.3s" repeatCount="indefinite" begin="-1.7s" path="M355 182L430 236"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+            <g><animateMotion dur="2.9s" repeatCount="indefinite" begin="-0.6s" path="M430 236L355 182"/><circle class="pg" r="9"/><circle class="pc" r="3.6"/></g>
+          </g>
+          <g class="nd bd" data-t="NSG" data-d="Network Security Groups filter traffic between subnets and spokes, using least-privilege rules."><rect x="148" y="101" width="40" height="20" rx="10"/><text class="t2" x="168" y="115">NSG</text></g>
+          <g class="nd bd" data-t="NSG" data-d="Network Security Groups filter traffic between subnets and spokes, using least-privilege rules."><rect x="372" y="101" width="40" height="20" rx="10"/><text class="t2" x="392" y="115">NSG</text></g>
+          <g class="nd bd" data-t="NSG" data-d="Network Security Groups filter traffic between subnets and spokes, using least-privilege rules."><rect x="148" y="199" width="40" height="20" rx="10"/><text class="t2" x="168" y="213">NSG</text></g>
+          <g class="nd bd" data-t="NSG" data-d="Network Security Groups filter traffic between subnets and spokes, using least-privilege rules."><rect x="372" y="199" width="40" height="20" rx="10"/><text class="t2" x="392" y="213">NSG</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="Internet" data-t="Internet" data-d="Public traffic enters through the hub, so ingress is controlled and monitored in one place."><rect x="220" y="6" width="120" height="30" rx="15"/><text class="t1" x="280" y="26">Internet</text></g>
+          <g class="nd hub" tabindex="0" role="button" aria-label="Hub VNet" data-t="Hub VNet" data-d="Central VNet for shared services and routing. Route tables steer spoke traffic through it, and identity is managed with Microsoft Entra ID and role-based access."><rect x="205" y="118" width="150" height="84" rx="16"/><text class="t1" x="280" y="154" style="font-size:18px">HUB VNet</text><text class="t2" x="280" y="176">shared services</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="Prod spoke" data-t="Prod spoke" data-d="Production workloads in their own spoke VNet and subnets, isolated from other environments."><rect x="10" y="50" width="120" height="52" rx="12"/><text class="t1" x="70" y="82">Prod</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="Dev and Test spoke" data-t="Dev / Test spoke" data-d="Non-production workloads kept in a separate spoke, so they never share a network with production."><rect x="430" y="50" width="120" height="52" rx="12"/><text class="t1" x="490" y="82">Dev / Test</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="Data spoke" data-t="Data spoke" data-d="The data tier in its own spoke, with access restricted by NSG rules and least-privilege permissions."><rect x="10" y="218" width="120" height="52" rx="12"/><text class="t1" x="70" y="250">Data</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="Government portals spoke" data-t="Govt. portals spoke" data-d="The spoke for the government portal workloads I monitor, troubleshoot and secure."><rect x="430" y="218" width="120" height="52" rx="12"/><text class="t1" x="490" y="250">Govt. Portals</text></g>
+          <g class="nd" tabindex="0" role="button" aria-label="On-premises" data-t="On-premises" data-d="Private connectivity from on-premises networks into the hub, for example over a VPN."><rect x="210" y="294" width="140" height="30" rx="15"/><text class="t1" x="280" y="314">On-premises</text></g>
+        </svg>
+        <p class="dg-cap" id="dg-cap" aria-live="polite"><b>Hover or tap a node</b> to see its role in the network.</p>
+      </div>
+      <div class="card rv" style="--i:6"><div class="sh">Migration and Operations</div><ul class="li"><li>Support cloud migration, including dependency review and post-migration checks.</li><li>Monitor live government portals and troubleshoot infrastructure issues.</li></ul></div>
+      <div class="card rv" style="--i:7"><div class="sh">Solutions and Documentation</div><ul class="li"><li>Prepare technical and commercial RFP responses for government projects on AWS and Azure.</li><li>Create architecture diagrams and deployment documentation.</li></ul></div>
+      <div class="card rv" style="--i:8"><div class="sh">AWS and Domain Support (Private Customer)</div><ul class="li"><li>Provide AWS infrastructure support, including troubleshooting and maintenance.</li><li>Manage domains and DNS records, and resolve domain-related issues.</li></ul></div>
     </div>
   </div></div>
   <div class="shade"></div>
@@ -526,7 +588,7 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
  var tx=0,ty=0,tb=false,tt=false;
  book.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;tb=atBottom();tt=atTop();},{passive:true});
  book.addEventListener('touchend',function(e){
-  if(busy)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(busy||window.__pk3dDrag)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){dx<0?next():prev();}
   else if(Math.abs(dy)>80&&Math.abs(dy)>Math.abs(dx)*1.5){if(dy<0&&tb&&atBottom())next();else if(dy>0&&tt&&atTop())prev();}
  },{passive:true});
@@ -557,6 +619,20 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
  pages.forEach(function(p,i){p.classList.toggle('far',i>start+1);});
  if(start===0&&!html.classList.contains('intro'))countUp();
  window.__book={goTo:goTo,next:next,prev:prev,countUp:countUp,cur:function(){return cur;},settleSoon:function(){clearTimeout(stimer);stimer=setTimeout(function(){pages[cur].classList.add('settled');},1700);}};
+})();
+</script>
+<script id="pk-diagram">
+(function(){
+ var svg=document.getElementById('dg-svg'),cap=document.getElementById('dg-cap');if(!svg||!cap)return;
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,on=null,nodes=[].slice.call(svg.querySelectorAll('.nd'));
+ function show(n){if(on)on.classList.remove('on');on=n;n.classList.add('on');
+  cap.innerHTML='';var b=document.createElement('b');b.textContent=n.getAttribute('data-t');cap.appendChild(b);cap.appendChild(document.createTextNode(' \u2014 '+n.getAttribute('data-d')));}
+ nodes.forEach(function(n){
+  n.addEventListener('mouseenter',function(){show(n);});n.addEventListener('focus',function(){show(n);});n.addEventListener('click',function(){show(n);});
+  n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n);}});});
+ function sync(i){try{if(reduce||i!==3)svg.pauseAnimations();else svg.unpauseAnimations();}catch(e){}}
+ document.addEventListener('pk:page',function(e){sync(e.detail);});
+ sync(window.__book?window.__book.cur():0);
 })();
 </script>
 <script id="pk-scenes">
@@ -600,19 +676,44 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
     rings.forEach(function(r,k){var an=t*(.7-k*.17)+k*2.1,p=rot3(cos(an)*r[0],0,sin(an)*r[0],r[1],r[2],r[3]),o=S.tf(p[0],p[1],p[2],[]),s=S.R*.15*o[2];
      c.globalAlpha=1;c.drawImage(S.sp[k===1?0:1],o[0]-s/2,o[1]-s/2,s,s);});}};
  }
- function sIcosa(){
-  var g=G(),ph=(1+Math.sqrt(5))/2,V=[[0,1,ph],[0,-1,ph],[0,1,-ph],[0,-1,-ph],[1,ph,0],[-1,ph,0],[1,-ph,0],[-1,-ph,0],[ph,0,1],[-ph,0,1],[ph,0,-1],[-ph,0,-1]],i,j;
-  var n=Math.hypot(1,ph);V=V.map(function(v){return [v[0]/n,v[1]/n,v[2]/n];});
-  var el=2/n;
-  V.forEach(function(v){g.P.push(v);g.C.push(0);});
-  V.forEach(function(v){g.P.push([v[0]*.5,v[1]*.5,v[2]*.5]);g.C.push(1);});
-  for(i=0;i<12;i++)for(j=i+1;j<12;j++){if(Math.hypot(V[i][0]-V[j][0],V[i][1]-V[j][1],V[i][2]-V[j][2])<el*1.05){g.E.push([i,j,1]);g.E.push([i+12,j+12,.7]);}}
-  for(i=0;i<12;i++)g.E.push([i,i+12,.45]);
-  var sats=[];for(i=0;i<7;i++)sats.push({r:1.28+i*.05,a:i*.9,s:.5+i*.08,ax:i*.7,az:i*1.3});
-  return {g:g,dot:.11,rot:function(t){return [t*.31,t*.43,.2];},
-   extra:function(c,t,dt,S){sats.forEach(function(q,k){var an=t*q.s+q.a,p=rot3(cos(an)*q.r,0,sin(an)*q.r,q.ax,0,q.az),o=S.tf(p[0],p[1],p[2],[]),s=S.R*.1*o[2];
-    c.globalAlpha=.95;c.drawImage(S.sp[k%2],o[0]-s/2,o[1]-s/2,s,s);});}};
+ var WORDS=[['Azure','Cloud platform',['microsoft azure']],['AWS','Cloud platform'],['Docker','DevOps'],['Jenkins','DevOps'],['Git','DevOps'],['GitHub','DevOps'],['CI/CD','DevOps'],
+  ['Python','Scripting'],['Shell','Scripting'],['Linux','Operating systems'],['Windows','Operating systems'],['SQL','Databases'],['SQLite','Databases'],
+  ['AI Agents','Generative AI'],['AI Apps','Generative AI'],['Entra ID','Identity & access'],['NSG','Network security'],['VNet','Networking'],['DNS','Networking'],
+  ['Monitoring','Operations'],['Migration','Operations'],['Hardening','Security']];
+ var NW=WORDS.length;
+ function sSkills(){
+  var g=G(),pts=fib(NW,1),i,j,k,seen={};
+  pts.forEach(function(p){g.P.push(p);g.C.push(2);});
+  for(i=0;i<NW;i++){var ds=[];for(j=0;j<NW;j++){if(j===i)continue;var a=pts[i],b=pts[j];ds.push([Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),j]);}
+   ds.sort(function(x,y){return x[0]-y[0];});
+   for(k=0;k<2;k++){var m=ds[k][1],key=i<m?i+'-'+m:m+'-'+i;if(!seen[key]){seen[key]=1;g.E.push([i,m,.85]);}}}
+  addChain(g,ringPts(72,1,0,0,0),2,.4,true);addChain(g,ringPts(72,1,1.15,.5,0),2,.3,true);
+  var order=[];for(i=0;i<NW;i++)order.push(i);
+  return {g:g,dot:.08,hit:[],
+   rot:function(t){return [.28,t*.3,.08];},
+   extra:function(c,t,dt,S){
+    order.sort(function(a,b){return S.Sc[a]-S.Sc[b];});
+    c.globalCompositeOperation='source-over';c.textAlign='center';c.textBaseline='middle';
+    for(var q=0;q<NW;q++){var i=order[q],w=WORDS[i],sc=S.Sc[i],isSel=i===S.sel,isHov=i===S.hover;
+     var fs=S.R*.1*sc*(1+(isSel?.3:0)+(isHov?.2:0));
+     c.font=(i<2||isSel?800:650)+' '+fs.toFixed(1)+'px Inter,"Segoe UI",system-ui,sans-serif';
+     var tw=c.measureText(w[0]).width;S.hit[i]=[S.X[i]-tw/2-7,S.Y[i]-fs/2-6,tw+14,fs+12,sc];
+     var al=cl(.25+S.A[i]*.85,.3,1);
+     if(isSel||isHov){c.shadowColor='rgba('+S.rgb+',.95)';c.shadowBlur=isSel?22:14;c.fillStyle='#fff';c.globalAlpha=1;}
+     else{c.shadowBlur=0;c.globalAlpha=al;c.fillStyle=i<2?'rgb('+S.rgb+')':(i>14?'rgb('+S.rgb2+')':'#eaf1ff');}
+     c.fillText(w[0],S.X[i],S.Y[i]);c.shadowBlur=0;}
+    c.globalAlpha=1;c.shadowBlur=0;
+    var ly=S.cy+S.R*1.32;
+    if(S.sel>-1){c.font='700 '+Math.max(11,S.R*.062).toFixed(1)+'px Inter,"Segoe UI",system-ui,sans-serif';c.fillStyle='rgb('+S.rgb+')';
+     c.fillText((WORDS[S.sel][0]+'  \u00b7  '+WORDS[S.sel][1]).toUpperCase(),S.cx,ly);}
+    else{c.font='600 '+Math.max(10,S.R*.05).toFixed(1)+'px Inter,"Segoe UI",system-ui,sans-serif';c.globalAlpha=.55;c.fillStyle='#cfd8f5';
+     c.fillText('Drag to spin  \u00b7  click a skill',S.cx,ly);c.globalAlpha=1;}
+   }};
  }
+ function hitAt(S,x,y){var best=-1,bz=-1e9;for(var i=0;i<S.hit.length;i++){var h=S.hit[i];if(h&&x>=h[0]&&x<=h[0]+h[2]&&y>=h[1]&&y<=h[1]+h[3]&&h[4]>bz){bz=h[4];best=i;}}return best;}
+ function applyChips(S){var w=S.hover>-1?WORDS[S.hover]:(S.sel>-1?WORDS[S.sel]:null),keys=w?(w[2]||[w[0].toLowerCase()]):[];
+  [].forEach.call(S.page.querySelectorAll('.chip'),function(ch){ch.classList.toggle('hl',keys.indexOf(ch.textContent.trim().toLowerCase())>-1);});}
+
  function sHelix(){
   var g=G(),M=lite?28:44,s0=[],s1=[],k;
   for(k=0;k<M;k++){var y=(k/(M-1)-.5)*2.7,an=k*.46;s0.push([cos(an)*.55,y,sin(an)*.55]);s1.push([cos(an+Math.PI)*.55,y,sin(an+Math.PI)*.55]);}
@@ -654,13 +755,13 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
  var DEF=[
   {b:sGlobe, fx:.735,fy:.5, k:.34, kw:.22},
   {b:sHelix, fx:.80, fy:.5, k:.30, kw:.17},
-  {b:sIcosa, fx:.80, fy:.48,k:.30, kw:.19},
+  {b:sSkills,fx:.79, fy:.5, k:.285,kw:.175,anchor:'.sk-sphere'},
   {b:sWave,  fx:.76, fy:.52,k:.34, kw:.24},
   {b:sTorus, fx:.80, fy:.5, k:.32, kw:.2},
   {b:sLattice,fx:.80,fy:.5, k:.30, kw:.19},
   {b:sGyro,  fx:.78, fy:.52,k:.34, kw:.21}];
  var scenes=pages.map(function(p,i){
-  var d=DEF[i%DEF.length],S=d.b();S.page=p;S.cv=p.querySelector('canvas.gl');S.ctx=S.cv.getContext('2d');S.d=d;S.time=i*1.7;S.w=S.h=0;S.dpr=1;
+  var d=DEF[i%DEF.length],S=d.b();S.page=p;S.cv=p.querySelector('canvas.gl');S.ctx=S.cv.getContext('2d');S.d=d;S.time=i*1.7;S.w=S.h=0;S.dpr=1;S.rotT=S.time;S.dy=0;S.dp=0;S.vy=0;S.vp=0;S.spd=1;S.hover=-1;S.sel=-1;S.drag=false;
   var n=S.g.P.length;S.X=new Float32Array(n);S.Y=new Float32Array(n);S.Sc=new Float32Array(n);S.A=new Float32Array(n);
   S.pt=function(i){return [S.X[i],S.Y[i]];};
   return S;});
@@ -674,6 +775,7 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
   if(mob&&S.page.id==='home'){S.R=Math.min(w*.3,h*.17);}
   var cs=getComputedStyle(p),c1=cs.getPropertyValue('--r').trim()||'56,225,245',c2=cs.getPropertyValue('--r2').trim()||'167,139,250';
   S.rgb=c1;S.sp=[sprite(c1),sprite(c2)];S.rgb2=c2;
+  S.anchor=(mob&&d.anchor)?p.querySelector(d.anchor):null;
  }
 
  var BK=[[],[],[],[]];
@@ -681,7 +783,7 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
   var c=S.ctx,g=S.g;if(!S.w)return;
   c.setTransform(S.dpr,0,0,S.dpr,0,0);c.clearRect(0,0,S.w,S.h);c.globalCompositeOperation='lighter';
   if(S.update)S.update(g,t);
-  var a=S.rot(t),rx=a[0]+mouse.y*.5,ry=a[1]+mouse.x*.9,rz=a[2];
+  var a=S.rot(S.rotT===undefined?t:S.rotT),rx=a[0]+mouse.y*.5+S.dp,ry=a[1]+mouse.x*.9+S.dy,rz=a[2];
   var cX=cos(rx),sX=sin(rx),cY=cos(ry),sY=sin(ry),cZ=cos(rz),sZ=sin(rz),R=S.R,D=R*3.4,F=R*3.2,ox=S.cx-mouse.x*18,oy=S.cy-mouse.y*12;
   var tf=function(x,y,z,o){x*=R;y*=R;z*=R;var x1=x*cY+z*sY,z1=-x*sY+z*cY,y2=y*cX-z1*sX,z2=y*sX+z1*cX,x3=x1*cZ-y2*sZ,y3=x1*sZ+y2*cZ,s=F/(D+z2);
    o[0]=ox+x3*s;o[1]=oy+y3*s;o[2]=s;o[3]=cl(.62-z2/R*.3,.1,1);return o;};
@@ -707,14 +809,22 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
 
  /* ---------- live loop (only the visible page animates) ---------- */
  var cur=window.__book?window.__book.cur():0,last=performance.now(),stage=document.querySelector('.stage');
- document.addEventListener('pk:page',function(e){cur=e.detail;});
+ document.addEventListener('pk:page',function(e){cur=e.detail;scenes.forEach(function(s){s.hover=-1;s.drag=false;});});
  function frame(now){
   requestAnimationFrame(frame);
   if(document.hidden||html.classList.contains('intro')||reduce)return;
   if(lite&&now-last<33)return;
   var dt=Math.min(.05,(now-last)/1000);last=now;
   mouse.x+=(mouse.tx-mouse.x)*.07;mouse.y+=(mouse.ty-mouse.y)*.07;
-  var S=scenes[cur];if(S){S.time+=dt;draw(S,S.time,dt);}
+  var S=scenes[cur];
+  if(S){
+   S.time+=dt;
+   var want=(S.drag||S.hover>-1)?0:1;S.spd+=(want-S.spd)*(1-Math.exp(-dt*6));S.rotT+=dt*S.spd;
+   if(!S.drag){S.dy+=S.vy*dt;S.dp+=S.vp*dt;var fr=Math.exp(-dt*2.2);S.vy*=fr;S.vp*=fr;S.dp*=Math.exp(-dt*.6);}
+   if(S.anchor){var ar=S.anchor.getBoundingClientRect();S.cx=ar.left+ar.width/2;S.cy=ar.top+ar.height/2;S.R=Math.min(ar.width*.4,ar.height*.44);}
+   draw(S,S.time,dt);
+  }
+  cursorTick();
   if(cur===0&&stage){stage.style.setProperty('--mx',mouse.x.toFixed(3));stage.style.setProperty('--my',mouse.y.toFixed(3));}
  }
  requestAnimationFrame(frame);
@@ -725,7 +835,7 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
   var lastEl=null;
   function resetEl(el){el.style.removeProperty('--rx');el.style.removeProperty('--ry');}
   document.addEventListener('pointermove',function(e){
-   var t=e.target.closest&&e.target.closest('.page.current .card,.page.current .ph');
+   var t=e.target.closest&&e.target.closest('.page.current .card:not(.notilt),.page.current .ph');
    if(lastEl&&lastEl!==t)resetEl(lastEl);
    if(!t){lastEl=null;return;}
    var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,amp=t.classList.contains('ph')?13:6.5;
@@ -733,6 +843,82 @@ html.intro #nav,html.intro #ctl,html.intro .keys{opacity:0}
    t.style.setProperty('--gx',(px*100).toFixed(1)+'%');t.style.setProperty('--gy',(py*100).toFixed(1)+'%');lastEl=t;
   },{passive:true});
   document.addEventListener('pointerleave',function(){if(lastEl){resetEl(lastEl);lastEl=null;}});
+ }
+
+
+ /* ---------- drag to rotate (with inertia) + skill sphere hover / click ---------- */
+ var book=document.getElementById('book'),drag=null,clickBlock=false,ptr={x:-1,y:-1,tgt:null},lastCursor='';
+ function interactive(t){return !!(t&&t.closest&&t.closest('a,button,input,textarea,select,.card,#nav,#ctl,#fxbtn,.keys,#intro,.nd'));}
+ function inZone(S,x,y){return Math.hypot(x-S.cx,y-S.cy)<S.R*1.2;}
+ function cursorTick(){
+  if(!fine)return;var S=scenes[cur],c='';
+  if(drag&&S&&S.drag)c='grabbing';
+  else if(S&&ptr.tgt&&!interactive(ptr.tgt)){if(S.hover>-1)c='pointer';else if(inZone(S,ptr.x,ptr.y))c='grab';}
+  if(c!==lastCursor){book.style.cursor=c;lastCursor=c;}
+ }
+ if(!reduce){
+  document.addEventListener('pointerdown',function(e){
+   if(html.classList.contains('intro')||(e.pointerType==='mouse'&&e.button!==0))return;
+   var S=scenes[cur];if(!S||!S.w||interactive(e.target)||!inZone(S,e.clientX,e.clientY))return;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),S:S,moved:0};S.vy=S.vp=0;
+   if(e.pointerType==='mouse')e.preventDefault();
+   try{e.target.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  document.addEventListener('pointermove',function(e){
+   ptr.x=e.clientX;ptr.y=e.clientY;ptr.tgt=e.target;
+   var S=scenes[cur];if(!S)return;
+   if(drag&&e.pointerId===drag.id&&S===drag.S){
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now(),dtm=Math.max(8,now-drag.t);
+    drag.moved+=Math.abs(dx)+Math.abs(dy);
+    if(drag.moved>5&&!S.drag){S.drag=true;html.classList.add('dragging');window.__pk3dDrag=true;if(S.hover>-1){S.hover=-1;applyChips(S);}}
+    if(S.drag){
+     S.dy-=dx*.0085;S.dp=cl(S.dp+dy*.0085,-1.35,1.35);
+     S.vy=cl(S.vy*.6+(-dx*.0085*1000/dtm)*.4,-9,9);S.vp=cl(S.vp*.6+(dy*.0085*1000/dtm)*.4,-9,9);
+    }
+    drag.x=e.clientX;drag.y=e.clientY;drag.t=now;
+   }else if(e.pointerType==='mouse'&&S.hit&&!interactive(e.target)){
+    var h=hitAt(S,e.clientX,e.clientY);if(h!==S.hover){S.hover=h;applyChips(S);}
+   }else if(S.hover>-1){S.hover=-1;applyChips(S);}
+  },{passive:true});
+  function endDrag(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   var S=drag.S,moved=drag.moved;
+   if(S.drag){S.drag=false;html.classList.remove('dragging');if(performance.now()-drag.t>90){S.vy=S.vp=0;}}
+   drag=null;if(moved>5){clickBlock=true;setTimeout(function(){clickBlock=false;},250);}
+   setTimeout(function(){window.__pk3dDrag=false;},140);
+  }
+  document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+  document.addEventListener('click',function(e){
+   if(clickBlock){clickBlock=false;return;}
+   var S=scenes[cur];if(!S||!S.hit||interactive(e.target))return;
+   var h=hitAt(S,e.clientX,e.clientY);if(h<0)return;
+   S.sel=(S.sel===h)?-1:h;S.hover=(e.pointerType==='mouse'||e.detail>0)&&fine?h:-1;applyChips(S);
+  });
+ }
+
+ /* ---------- cursor trail ---------- */
+ if(fine&&!reduce){
+  var tcv=document.createElement('canvas');tcv.id='trail';tcv.setAttribute('aria-hidden','true');document.body.appendChild(tcv);
+  var tc=tcv.getContext('2d'),TW=0,TH=0,TP=[],trun=false,tsp=[],tl=0,lx=-99,ly=-99;
+  function tsize(){TW=tcv.width=innerWidth;TH=tcv.height=innerHeight;}
+  function tcolors(){var cs=getComputedStyle(pages[cur]);tsp=[sprite(cs.getPropertyValue('--r').trim()||'56,225,245'),sprite(cs.getPropertyValue('--r2').trim()||'167,139,250')];}
+  tsize();tcolors();addEventListener('resize',tsize);document.addEventListener('pk:page',tcolors);
+  function tloop(now){
+   var dt=Math.min(.05,(now-tl)/1000);tl=now;tc.clearRect(0,0,TW,TH);tc.globalCompositeOperation='lighter';
+   for(var i=TP.length-1;i>=0;i--){var p=TP[i];p.l+=dt;if(p.l>=p.L){TP.splice(i,1);continue;}
+    var k=1-p.l/p.L;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.94;p.vy*=.94;
+    var sz=p.s*(.35+.65*k);tc.globalAlpha=.8*k*k;tc.drawImage(tsp[p.c],p.x-sz/2,p.y-sz/2,sz,sz);}
+   tc.globalAlpha=1;
+   if(TP.length)requestAnimationFrame(tloop);else{trun=false;tc.clearRect(0,0,TW,TH);}
+  }
+  addEventListener('pointermove',function(e){
+   if(e.pointerType!=='mouse'||html.classList.contains('intro'))return;
+   var dx=e.clientX-lx,dy=e.clientY-ly,d=Math.hypot(dx,dy);if(d<7)return;lx=e.clientX;ly=e.clientY;
+   var n=lite?1:Math.min(3,1+Math.floor(d/22));
+   for(var i=0;i<n&&TP.length<110;i++)TP.push({x:e.clientX+(Math.random()-.5)*6,y:e.clientY+(Math.random()-.5)*6,
+    vx:(Math.random()-.5)*26-dx*.6,vy:(Math.random()-.5)*26-dy*.6-6,l:0,L:.65+Math.random()*.55,s:11+Math.random()*13,c:Math.random()<.62?0:1});
+   if(!trun){trun=true;tl=performance.now();requestAnimationFrame(tloop);}
+  },{passive:true});
  }
 
  /* ---------- small controls ---------- */
